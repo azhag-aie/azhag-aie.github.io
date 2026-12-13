@@ -6,8 +6,26 @@ import { Post, VeliteProject } from '@/lib/types'
 
 export type { Project } from '@/.velite'
 
+const projectsBySlug = new Map<string, VeliteProject>()
+const postSlugs: string[] = []
+
+for (const project of projects) {
+    projectsBySlug.set(project.slugAsParams, project)
+    postSlugs.push(project.slugAsParams)
+}
+
+const sortedProjects: VeliteProject[] = projects
+    .map((project) => ({
+        project,
+        ts: new Date(project.date).getTime(),
+    }))
+    .sort((a, b) => b.ts - a.ts)
+    .map((entry) => entry.project)
+
+const rawMarkdownCache = new Map<string, string>()
+
 export function getPostSlugs(type: 'projects' = 'projects'): string[] {
-    if (type === 'projects') return projects.map((p) => p.slugAsParams)
+    if (type === 'projects') return postSlugs
     return []
 }
 
@@ -16,7 +34,7 @@ export async function getPostBySlug(
     type: 'projects' = 'projects'
 ): Promise<Post | null> {
     if (type !== 'projects') return null
-    const project = projects.find((p) => p.slugAsParams === slug)
+    const project = projectsBySlug.get(slug)
     if (!project) return null
     return {
         slug: project.slugAsParams,
@@ -36,9 +54,7 @@ export async function getPostBySlug(
 }
 
 export async function getAllProjects(): Promise<VeliteProject[]> {
-    return [...projects].sort(
-        (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-    )
+    return sortedProjects
 }
 
 /**
@@ -48,8 +64,15 @@ export function getRawMdxMarkdown(
     type: 'projects',
     slug: string
 ): string {
+    const cacheKey = `${type}:${slug}`
+    const cached = rawMarkdownCache.get(cacheKey)
+    if (cached !== undefined) return cached
+
     const filePath = path.join(process.cwd(), 'content', type, `${slug}.mdx`)
-    if (!fs.existsSync(filePath)) return ''
+    if (!fs.existsSync(filePath)) {
+        rawMarkdownCache.set(cacheKey, '')
+        return ''
+    }
 
     const raw = fs.readFileSync(filePath, 'utf8')
     const { data, content } = matter(raw)
@@ -72,54 +95,7 @@ export function getRawMdxMarkdown(
     }
 
     lines.push('', content.trim())
-    return lines.join('\n')
-}
-
-export interface TocHeading {
-    text: string
-    slug: string
-    level: 2 | 3
-}
-
-function slugifyHeading(text: string): string {
-    return text
-        .toLowerCase()
-        .trim()
-        .replace(/[`*_~]/g, '')
-        .replace(/[^\w\s-]/g, '')
-        .replace(/\s+/g, '-')
-}
-
-/**
- * Extracts h2/h3 headings from raw MDX for the "On this page" TOC.
- */
-export function getMdxHeadings(
-    type: 'projects',
-    slug: string
-): TocHeading[] {
-    const filePath = path.join(process.cwd(), 'content', type, `${slug}.mdx`)
-    if (!fs.existsSync(filePath)) return []
-
-    const raw = fs.readFileSync(filePath, 'utf8')
-    const { content } = matter(raw)
-    const headings: TocHeading[] = []
-    let inCodeBlock = false
-
-    for (const line of content.split(/\r?\n/)) {
-        if (line.trim().startsWith('```')) {
-            inCodeBlock = !inCodeBlock
-            continue
-        }
-        if (inCodeBlock) continue
-
-        const match = /^(#{2,3})\s+(.+)$/.exec(line.trim())
-        if (!match) continue
-        const [, hashes, rawTitle] = match
-        if (!hashes || !rawTitle) continue
-        const level = hashes.length as 2 | 3
-        const text = rawTitle.replace(/[`*_~]/g, '').trim()
-        headings.push({ text, slug: slugifyHeading(text), level })
-    }
-
-    return headings
+    const result = lines.join('\n')
+    rawMarkdownCache.set(cacheKey, result)
+    return result
 }

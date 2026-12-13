@@ -16,12 +16,26 @@ export function ScrollToTopFab({ scrollContainerRef }: ScrollToTopFabProps) {
         const container = scrollContainerRef.current
         if (!container) return
 
-        const toggleVisibility = () => {
-            setIsVisible(container.scrollTop > 300)
+        let rafId = 0
+        const updateVisibility = () => {
+            rafId = 0
+            const next = container.scrollTop > 300
+            setIsVisible((prev) => (prev === next ? prev : next))
         }
 
-        container.addEventListener("scroll", toggleVisibility, { passive: true })
-        return () => container.removeEventListener("scroll", toggleVisibility)
+        const onScroll = () => {
+            if (rafId === 0) {
+                rafId = requestAnimationFrame(updateVisibility)
+            }
+        }
+
+        container.addEventListener("scroll", onScroll, { passive: true })
+        return () => {
+            if (rafId !== 0) {
+                cancelAnimationFrame(rafId)
+            }
+            container.removeEventListener("scroll", onScroll)
+        }
     }, [scrollContainerRef])
 
     const scrollToTop = () => {

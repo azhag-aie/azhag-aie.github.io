@@ -1,5 +1,6 @@
 "use client"
 
+import { memo } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { siteConfig } from "@/config/site"
@@ -7,17 +8,17 @@ import { cn } from "@/lib/utils"
 import { NavIcon } from "@/components/layout/nav-icon"
 
 const BOTTOM_NAV_HREFS = new Set(["/", "/projects", "/resume", "/contact"])
+const BOTTOM_NAV_ITEMS = siteConfig.mainNav.filter((item) => BOTTOM_NAV_HREFS.has(item.href))
 
-export function BottomNav() {
+export const BottomNav = memo(function BottomNav() {
     const pathname = usePathname()
-    const items = siteConfig.mainNav.filter((item) => BOTTOM_NAV_HREFS.has(item.href))
 
     return (
         <nav
             aria-label="Mobile navigation"
             className="w-full h-16 bg-background/95 border-t border-border lg:hidden flex justify-around items-center px-2"
         >
-            {items.map((item) => {
+            {BOTTOM_NAV_ITEMS.map((item) => {
                 const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`))
 
                 return (
@@ -47,5 +48,4 @@ export function BottomNav() {
             })}
         </nav>
     )
-}
-
+})

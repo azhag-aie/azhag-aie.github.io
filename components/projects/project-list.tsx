@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Post } from "@/lib/types"
@@ -17,11 +17,29 @@ interface ProjectListProps {
 export function ProjectList({ initialProjects }: ProjectListProps) {
     const [filter, setFilter] = useState("All")
 
-    const allTags = ["All", ...Array.from(new Set(initialProjects.flatMap((p) => p.frontmatter.tags || [])))]
+    const { allTags, projectsByTag } = useMemo(() => {
+        const tagSet = new Set<string>()
+        const tagMap = new Map<string, Post[]>()
 
-    const filteredProjects = initialProjects.filter((project) =>
-        filter === "All" ? true : project.frontmatter.tags?.includes(filter)
-    )
+        for (const project of initialProjects) {
+            for (const tag of project.frontmatter.tags || []) {
+                tagSet.add(tag)
+                let list = tagMap.get(tag)
+                if (!list) {
+                    list = []
+                    tagMap.set(tag, list)
+                }
+                list.push(project)
+            }
+        }
+
+        return {
+            allTags: ["All", ...tagSet],
+            projectsByTag: tagMap,
+        }
+    }, [initialProjects])
+
+    const filteredProjects = filter === "All" ? initialProjects : (projectsByTag.get(filter) ?? [])
 
     return (
         <div className="space-y-8">

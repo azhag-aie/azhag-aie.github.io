@@ -96,29 +96,29 @@ export const metadata: Metadata = {
   },
 };
 
+const IS_DEV = process.env.NODE_ENV !== "production";
+const CSP_CONTENT = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "form-action 'self' mailto:",
+  `script-src 'self' 'unsafe-inline'${IS_DEV ? " 'unsafe-eval'" : ""} https://giscus.app`,
+  "style-src 'self' 'unsafe-inline' https://giscus.app",
+  "font-src 'self'",
+  "img-src 'self' data: https://github.com https://avatars.githubusercontent.com https://placehold.co",
+  "connect-src 'self' https://api.github.com https://giscus.app",
+  "frame-src 'self' https://giscus.app",
+].join("; ");
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const isDev = process.env.NODE_ENV !== "production";
-  const cspContent = [
-    "default-src 'self'",
-    "base-uri 'self'",
-    "object-src 'none'",
-    "form-action 'self' mailto:",
-    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://giscus.app`,
-    "style-src 'self' 'unsafe-inline' https://giscus.app",
-    "font-src 'self'",
-    "img-src 'self' data: https://github.com https://avatars.githubusercontent.com https://placehold.co",
-    "connect-src 'self' https://api.github.com https://giscus.app",
-    "frame-src 'self' https://giscus.app",
-  ].join("; ");
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta httpEquiv="Content-Security-Policy" content={cspContent} />
+        <meta httpEquiv="Content-Security-Policy" content={CSP_CONTENT} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
       </head>
       <body className={`${inter.className} ${inter.variable} ${jetbrainsMono.variable}`}>

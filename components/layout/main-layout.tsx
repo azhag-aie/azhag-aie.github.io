@@ -1,21 +1,18 @@
 "use client"
 
+import { RefObject, useEffect, useRef } from "react"
 import { BottomNav } from "@/components/layout/bottom-nav"
 import { Sidebar } from "@/components/layout/sidebar"
 import { Navbar } from "@/components/layout/navbar"
-import { useSidebar } from "@/hooks/use-sidebar"
 import { ScrollToTopFab } from "@/components/ui/scroll-to-top-fab"
-import { useEffect, useRef } from "react"
 import { MouseGlow } from "@/components/ui/mouse-glow"
 import { useMatrixSound } from "@/hooks/use-matrix-sound"
 
-export function MainLayout({ children, footer }: { children: React.ReactNode, footer: React.ReactNode }) {
-    const { isOpen, setOpen, isMobile } = useSidebar()
-    const mainRef = useRef<HTMLElement>(null)
+function MatrixSoundListener({ containerRef }: { containerRef: RefObject<HTMLElement | null> }) {
     const { playSound } = useMatrixSound()
 
     useEffect(() => {
-        const container = mainRef.current
+        const container = containerRef.current
         if (!container) return
 
         const onPointerOver = (e: MouseEvent) => {
@@ -32,13 +29,19 @@ export function MainLayout({ children, footer }: { children: React.ReactNode, fo
             if (card) playSound("click")
         }
 
-        container.addEventListener("mouseover", onPointerOver)
-        container.addEventListener("click", onClick)
+        container.addEventListener("mouseover", onPointerOver, { passive: true })
+        container.addEventListener("click", onClick, { passive: true })
         return () => {
             container.removeEventListener("mouseover", onPointerOver)
             container.removeEventListener("click", onClick)
         }
-    }, [playSound])
+    }, [containerRef, playSound])
+
+    return null
+}
+
+export function MainLayout({ children, footer }: { children: React.ReactNode, footer: React.ReactNode }) {
+    const mainRef = useRef<HTMLElement>(null)
 
     return (
         <div className="flex h-dvh overflow-hidden bg-background text-foreground transition-colors duration-300 p-2.5 gap-2.5 print:p-0 print:h-auto print:overflow-visible print:block">
@@ -49,8 +52,9 @@ export function MainLayout({ children, footer }: { children: React.ReactNode, fo
                 Skip to Main Content
             </a>
             <MouseGlow />
+            <MatrixSoundListener containerRef={mainRef} />
             {/* Desktop Sidebar (Left) */}
-            <Sidebar isOpen={isOpen} isMobile={isMobile} onClose={() => setOpen(false)} className="rounded-xl shadow-sm border border-border-subtle print:hidden" />
+            <Sidebar className="rounded-xl shadow-sm border border-border-subtle print:hidden" />
 
             {/* Content Column (Right) */}
             <div className="flex flex-col flex-1 overflow-hidden relative transition-colors duration-300 rounded-xl border border-border-subtle bg-card/30 shadow-sm print:overflow-visible print:h-auto print:block print:border-none print:shadow-none print:bg-transparent">

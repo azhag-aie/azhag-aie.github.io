@@ -97,8 +97,9 @@ export async function getGitHubEvents(username: string): Promise<GitHubEventSumm
         if (!Array.isArray(raw)) return null;
 
         // Strip payload to minimal fields needed by ActivityGraph so RSC HTML stays tiny
+        const fallbackIso = new Date().toISOString();
         const events: GitHubEventSummary[] = raw.map((ev: { created_at?: string; type?: string }) => ({
-            created_at: ev.created_at ?? new Date().toISOString(),
+            created_at: ev.created_at ?? fallbackIso,
             type: ev.type,
         }));
         buildCache.set(cacheKey, events);
@@ -165,10 +166,14 @@ export async function getGitHubWeeklySummary(username: string): Promise<GitHubWe
         }
     }
 
+    const data: WeeklyActivity[] = new Array(weekMap.size);
+    let writeIdx = weekMap.size - 1;
+    for (const [week, contributions] of weekMap.entries()) {
+        data[writeIdx--] = { week, contributions };
+    }
+
     const summary: GitHubWeeklySummary = {
-        data: Array.from(weekMap.entries())
-            .map(([week, contributions]) => ({ week, contributions }))
-            .reverse(),
+        data,
         total,
     };
     buildCache.set(cacheKey, summary);

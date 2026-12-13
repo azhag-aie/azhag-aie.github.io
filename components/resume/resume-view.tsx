@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Briefcase, Cpu, MapPin, Printer } from "lucide-react";
-import { BrandIcon } from "@/components/icons";
+import { SocialIcon } from "@/components/social-icon";
 import { ResumeTimeline } from "@/components/resume/timeline";
 import { ResumeSkillMatrix } from "@/components/resume/skill-matrix";
 import { Separator } from "@/components/ui/separator";
@@ -54,7 +54,7 @@ export function ResumeView({ markdown }: { markdown: string }) {
                                     className="hover:text-primary transition-colors flex items-center justify-start sm:justify-end print:justify-end gap-2 print:text-black print:underline"
                                 >
                                     {link.username}
-                                    <BrandIcon icon={link.icon} className="w-4 h-4 print:text-gray-700" />
+                                    <SocialIcon icon={link.icon} className="w-4 h-4 print:text-gray-700" />
                                 </a>
                             ))}
                             <div className="flex items-center justify-start sm:justify-end print:justify-end gap-2">

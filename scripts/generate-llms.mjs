@@ -1,4 +1,5 @@
 import fs from 'fs';
+import fsp from 'fs/promises';
 import path from 'path';
 import vm from 'vm';
 import { createRequire } from 'module';
@@ -12,9 +13,9 @@ const SITE_URL = 'https://azhagu-swe.github.io';
 /**
  * Loads exported constants from lib/data.ts without duplicating copy.
  */
-function loadSiteData() {
+async function loadSiteData() {
     const dataPath = path.join(ROOT, 'lib/data.ts');
-    const source = fs.readFileSync(dataPath, 'utf8');
+    const source = await fsp.readFile(dataPath, 'utf8');
     const transpiled = ts.transpileModule(source, {
         compilerOptions: {
             module: ts.ModuleKind.CommonJS,
@@ -39,68 +40,72 @@ function loadSiteData() {
 /**
  * Reads content collection from Velite output if present, falling back to raw MDX frontmatter.
  */
-function loadCollection(collectionName, folderName) {
+async function loadCollection(collectionName, folderName) {
     const veliteJson = path.join(ROOT, '.velite', `${collectionName}.json`);
     if (fs.existsSync(veliteJson)) {
-        const items = JSON.parse(fs.readFileSync(veliteJson, 'utf8'));
+        const items = JSON.parse(await fsp.readFile(veliteJson, 'utf8'));
         return items
             .filter((item) => item.published !== false)
-            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
             .map((item) => ({
                 slug: item.slugAsParams || item.slug.split('/').slice(1).join('/'),
                 title: item.title,
                 description: item.description || '',
                 date: item.date,
+                ts: new Date(item.date).getTime(),
                 tags: item.tags || [],
                 demo: item.demo,
                 repo: item.repo,
-            }));
+            }))
+            .sort((a, b) => b.ts - a.ts);
     }
 
     const dir = path.join(ROOT, 'content', folderName);
     if (!fs.existsSync(dir)) return [];
 
-    return fs
-        .readdirSync(dir)
-        .filter((file) => file.endsWith('.mdx'))
-        .map((file) => {
-            const raw = fs.readFileSync(path.join(dir, file), 'utf8');
+    const mdxFiles = (await fsp.readdir(dir)).filter((file) => file.endsWith('.mdx'));
+    const parsed = await Promise.all(
+        mdxFiles.map(async (file) => {
+            const raw = await fsp.readFile(path.join(dir, file), 'utf8');
             const { data } = matter(raw);
             return {
                 slug: file.replace(/\.mdx$/, ''),
                 title: data.title || file,
                 description: data.description || '',
                 date: data.date || '',
+                ts: new Date(data.date || '').getTime(),
                 tags: Array.isArray(data.tags) ? data.tags : [],
                 demo: data.demo || data.demoUrl,
                 repo: data.repo || data.repoUrl,
                 published: data.published !== false,
             };
         })
-        .filter((item) => item.published)
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    );
+
+    return parsed.filter((item) => item.published).sort((a, b) => b.ts - a.ts);
 }
 
+const STRIP_TAGS_RE = /<[^>]+>/g;
 function stripTags(text) {
-    return String(text || '').replace(/<[^>]+>/g, '');
+    return String(text || '').replace(STRIP_TAGS_RE, '');
 }
 
-function readRawMdxBody(folderName, slug) {
+async function readRawMdxBody(folderName, slug) {
     const filePath = path.join(ROOT, 'content', folderName, `${slug}.mdx`);
     if (!fs.existsSync(filePath)) return '';
-    const raw = fs.readFileSync(filePath, 'utf8');
+    const raw = await fsp.readFile(filePath, 'utf8');
     const { content } = matter(raw);
     return content.trim();
 }
 
-function generateLlmsTxt() {
-    const data = loadSiteData();
-    const projects = loadCollection('projects', 'projects');
-
+async function generateLlmsTxt() {
     const resumePath = path.join(ROOT, 'content/resume.json');
-    const resume = fs.existsSync(resumePath)
-        ? JSON.parse(fs.readFileSync(resumePath, 'utf8'))
-        : null;
+    const [data, projects, resumeRaw] = await Promise.all([
+        loadSiteData(),
+        loadCollection('projects', 'projects'),
+        fs.existsSync(resumePath) ? fsp.readFile(resumePath, 'utf8') : Promise.resolve(null),
+    ]);
+
+    const resume = resumeRaw ? JSON.parse(resumeRaw) : null;
 
     const hero = data.HERO_DATA || {};
     const skills = data.SKILLS_DATA || [];
@@ -185,13 +190,14 @@ function generateLlmsTxt() {
     }
     lines.push('');
 
-    const outPath = path.join(ROOT, 'public/llms.txt');
-    fs.writeFileSync(outPath, lines.join('\n'), 'utf8');
-    console.log(`llms.txt generated at public/llms.txt (${projects.length} projects)`);
+    const rawBodies = await Promise.all(
+        projects.map((p) => readRawMdxBody('projects', p.slug))
+    );
 
     const fullLines = [...lines, '---', '', '# Full Content Archive', ''];
-    for (const p of projects) {
-        const body = readRawMdxBody('projects', p.slug);
+    for (let i = 0; i < projects.length; i++) {
+        const p = projects[i];
+        const body = rawBodies[i];
         if (!body) continue;
         fullLines.push(`## Project: ${p.title}`);
         fullLines.push(`Source: ${SITE_URL}/projects/${p.slug}`);
@@ -200,18 +206,25 @@ function generateLlmsTxt() {
         fullLines.push('', body, '');
     }
 
-    const fullOutPath = path.join(ROOT, 'public/llms-full.txt');
-    fs.writeFileSync(fullOutPath, fullLines.join('\n'), 'utf8');
-    console.log(`llms-full.txt generated at public/llms-full.txt`);
-
     const searchIndex = {
         projects: projects.map((p) => ({
             slug: p.slug,
             frontmatter: { title: p.title },
         })),
     };
+
+    const outPath = path.join(ROOT, 'public/llms.txt');
+    const fullOutPath = path.join(ROOT, 'public/llms-full.txt');
     const searchIndexPath = path.join(ROOT, 'public/search-index.json');
-    fs.writeFileSync(searchIndexPath, JSON.stringify(searchIndex), 'utf8');
+
+    await Promise.all([
+        fsp.writeFile(outPath, lines.join('\n'), 'utf8'),
+        fsp.writeFile(fullOutPath, fullLines.join('\n'), 'utf8'),
+        fsp.writeFile(searchIndexPath, JSON.stringify(searchIndex), 'utf8'),
+    ]);
+
+    console.log(`llms.txt generated at public/llms.txt (${projects.length} projects)`);
+    console.log(`llms-full.txt generated at public/llms-full.txt`);
     console.log(`search-index.json generated at public/search-index.json`);
 }
 

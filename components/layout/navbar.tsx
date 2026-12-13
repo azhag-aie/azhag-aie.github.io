@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import dynamic from "next/dynamic"
-import { useState } from "react"
+import { memo, useCallback, useState } from "react"
 import { Menu, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -12,14 +12,18 @@ const LazyMobileNavSheet = dynamic(
     { ssr: false }
 )
 
-export function Navbar() {
+export const Navbar = memo(function Navbar() {
     const [open, setOpen] = useState(false)
     const [hasOpenedMenu, setHasOpenedMenu] = useState(false)
 
-    const handleOpenMenu = () => {
+    const handleOpenMenu = useCallback(() => {
         setHasOpenedMenu(true)
         setOpen(true)
-    }
+    }, [])
+
+    const handleOpenCommandMenu = useCallback(() => {
+        document.dispatchEvent(new Event('open-command-menu'))
+    }, [])
 
     return (
         <header className="sticky top-0 z-40 w-full border-b border-primary/10 bg-background/95">
@@ -54,7 +58,7 @@ export function Navbar() {
                         size="sm"
                         aria-keyshortcuts="Meta+K Control+K"
                         className="hidden md:flex items-center gap-2 text-muted-foreground hover:text-primary h-9 px-4 bg-muted/50 border-primary/20 hover:bg-primary/10 hover:border-primary/50"
-                        onClick={() => document.dispatchEvent(new Event('open-command-menu'))}
+                        onClick={handleOpenCommandMenu}
                     >
                         <Search className="w-4 h-4" aria-hidden="true" />
                         <span className="text-sm">Search...</span>
@@ -71,7 +75,7 @@ export function Navbar() {
                         className="md:hidden h-11 w-11"
                         aria-label="Search commands and content"
                         aria-keyshortcuts="Meta+K Control+K"
-                        onClick={() => document.dispatchEvent(new Event('open-command-menu'))}
+                        onClick={handleOpenCommandMenu}
                     >
                         <Search className="w-5 h-5" aria-hidden="true" />
                     </Button>
@@ -82,4 +86,4 @@ export function Navbar() {
             </div>
         </header>
     )
-}
+})

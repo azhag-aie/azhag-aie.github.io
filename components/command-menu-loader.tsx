@@ -3,11 +3,12 @@
 import * as React from "react"
 import dynamic from "next/dynamic"
 import type { SearchIndexItem } from "@/lib/types"
+import { loadSearchIndex } from "@/lib/search-index"
 
-const LazyCommandMenu = dynamic(
-    () => import("@/components/command-menu").then((mod) => mod.CommandMenu),
-    { ssr: false }
-)
+const loadCommandMenuModule = () =>
+    import("@/components/command-menu").then((mod) => mod.CommandMenu)
+
+const LazyCommandMenu = dynamic(loadCommandMenuModule, { ssr: false })
 
 interface CommandMenuLoaderProps {
     projects?: SearchIndexItem[]
@@ -15,7 +16,8 @@ interface CommandMenuLoaderProps {
 
 /**
  * Defers loading cmdk + Radix Dialog JS until the user presses Cmd/Ctrl+K
- * or dispatches the open-command-menu event.
+ * or dispatches the open-command-menu event, fetching `/search-index.json`
+ * in parallel with the dynamic chunk load.
  */
 export function CommandMenuLoader({ projects = [] }: CommandMenuLoaderProps) {
     const [hasActivated, setHasActivated] = React.useState(false)
@@ -23,24 +25,28 @@ export function CommandMenuLoader({ projects = [] }: CommandMenuLoaderProps) {
     React.useEffect(() => {
         if (hasActivated) return
 
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-                e.preventDefault()
-                setHasActivated(true)
+        const activate = () => {
+            if (projects.length === 0) {
+                void loadSearchIndex()
             }
-        }
-
-        const onOpenCommandMenu = () => {
+            void loadCommandMenuModule()
             setHasActivated(true)
         }
 
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+                e.preventDefault()
+                activate()
+            }
+        }
+
         document.addEventListener("keydown", onKeyDown)
-        document.addEventListener("open-command-menu", onOpenCommandMenu)
+        document.addEventListener("open-command-menu", activate)
         return () => {
             document.removeEventListener("keydown", onKeyDown)
-            document.removeEventListener("open-command-menu", onOpenCommandMenu)
+            document.removeEventListener("open-command-menu", activate)
         }
-    }, [hasActivated])
+    }, [hasActivated, projects.length])
 
     if (!hasActivated) return null
 

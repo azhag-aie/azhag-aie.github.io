@@ -47,3 +47,5 @@ next-env.d.ts
 
 # velite
 /.velite
+
+.projectmem/

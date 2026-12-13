@@ -24,6 +24,14 @@ const KNOWN_PROGRAMMING_LANGUAGES = new Set([
     "shell",
 ]);
 
+const STATIC_KNOWS_ABOUT = SKILLS_DATA.flatMap((cat) =>
+    cat.skills.split(",").map((skill) => skill.trim()).filter(Boolean)
+);
+
+const STATIC_SAME_AS = CONTACT_DATA.socialLinks
+    .filter((link) => link.link.startsWith("https://"))
+    .map((link) => link.link);
+
 /**
  * Returns canonical Schema.org Person JSON-LD linked via a stable `@id`.
  */
@@ -41,12 +49,8 @@ export function createPersonJsonLd(pageUrl: string = SITE_URL): Record<string, u
             "@type": "Organization",
             name: "Infosys",
         },
-        knowsAbout: SKILLS_DATA.flatMap((cat) =>
-            cat.skills.split(",").map((skill) => skill.trim()).filter(Boolean)
-        ),
-        sameAs: CONTACT_DATA.socialLinks
-            .filter((link) => link.link.startsWith("https://"))
-            .map((link) => link.link),
+        knowsAbout: STATIC_KNOWS_ABOUT,
+        sameAs: STATIC_SAME_AS,
         description: HERO_DATA.description,
     };
 }

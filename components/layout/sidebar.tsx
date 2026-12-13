@@ -1,11 +1,11 @@
 "use client"
 
+import { memo, useSyncExternalStore } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { useSyncExternalStore } from "react"
 import { Button } from "@/components/ui/button"
 import { useTheme } from "next-themes"
 import { siteConfig } from "@/config/site"
@@ -13,9 +13,13 @@ import { NavIcon } from "@/components/layout/nav-icon"
 
 interface SidebarProps {
     className?: string
-    isOpen?: boolean
-    isMobile?: boolean
-    onClose?: () => void
+}
+
+const THEME_LABELS: Record<string, string> = {
+    light: "Light Mode",
+    dark: "Dark Mode",
+    abyss: "Abyss Mode",
+    paper: "Paper Mode",
 }
 
 const emptySubscribe = () => () => { }
@@ -34,7 +38,7 @@ function getCollapsedSnapshot() {
     return localStorage.getItem("sidebar-collapsed") === "true"
 }
 
-export function Sidebar({ className }: SidebarProps) {
+export const Sidebar = memo(function Sidebar({ className }: SidebarProps) {
     const pathname = usePathname()
     const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
     const isCollapsed = useSyncExternalStore(subscribeCollapsed, getCollapsedSnapshot, () => false)
@@ -45,22 +49,7 @@ export function Sidebar({ className }: SidebarProps) {
     }
 
     const { theme } = useTheme()
-
-    const getThemeLabel = () => {
-        if (!mounted) return "Appearance"
-        switch (theme) {
-            case "light":
-                return "Light Mode"
-            case "dark":
-                return "Dark Mode"
-            case "abyss":
-                return "Abyss Mode"
-            case "paper":
-                return "Paper Mode"
-            default:
-                return "Appearance"
-        }
-    }
+    const themeLabel = mounted && theme ? (THEME_LABELS[theme] ?? "Appearance") : "Appearance"
 
     return (
         <aside
@@ -233,7 +222,7 @@ export function Sidebar({ className }: SidebarProps) {
                 <div className={cn("flex items-center rounded-xl bg-secondary/50", isCollapsed ? "justify-center p-2" : "justify-between p-4")}>
                     {!isCollapsed && (
                         <div className="flex flex-col overflow-hidden">
-                            <span className="text-sm font-semibold whitespace-nowrap">{getThemeLabel()}</span>
+                            <span className="text-sm font-semibold whitespace-nowrap">{themeLabel}</span>
                         </div>
                     )}
                     <ThemeToggle />
@@ -241,4 +230,4 @@ export function Sidebar({ className }: SidebarProps) {
             </div>
         </aside>
     )
-}
+})

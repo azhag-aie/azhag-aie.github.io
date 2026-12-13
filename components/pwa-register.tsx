@@ -32,7 +32,9 @@ export function PwaRegister() {
 
         navigator.serviceWorker.addEventListener("controllerchange", handleControllerChange);
 
+        const UPDATE_COOLDOWN_MS = 5 * 60 * 1000;
         let registrationRef: ServiceWorkerRegistration | undefined;
+        let lastUpdateCheckAt = 0;
 
         const register = async () => {
             try {
@@ -40,7 +42,7 @@ export function PwaRegister() {
                     updateViaCache: "none",
                 });
                 registrationRef = registration;
-                registration.update().catch(() => {});
+                lastUpdateCheckAt = Date.now();
 
                 registration.addEventListener("updatefound", () => {
                     const installing = registration.installing;
@@ -57,8 +59,11 @@ export function PwaRegister() {
         };
 
         const handleVisibilityChange = () => {
-            if (document.visibilityState === "visible") {
-                registrationRef?.update().catch(() => {});
+            if (document.visibilityState === "visible" && registrationRef) {
+                const now = Date.now();
+                if (now - lastUpdateCheckAt < UPDATE_COOLDOWN_MS) return;
+                lastUpdateCheckAt = now;
+                registrationRef.update().catch(() => {});
             }
         };
 

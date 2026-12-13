@@ -29,6 +29,7 @@ import {
     CommandSeparator,
 } from "@/components/ui/command"
 import type { SearchIndexItem } from "@/lib/types"
+import { getCachedSearchIndex, loadSearchIndex } from "@/lib/search-index"
 
 interface CommandMenuProps {
     projects?: SearchIndexItem[]
@@ -39,9 +40,10 @@ export function CommandMenu({
     projects: initialProjects = [],
     defaultOpen = false,
 }: CommandMenuProps) {
-    const hasInitialData = initialProjects.length > 0
+    const preloaded = initialProjects.length > 0 ? initialProjects : getCachedSearchIndex()
+    const hasInitialData = Boolean(preloaded && preloaded.length > 0)
     const [open, setOpen] = React.useState(defaultOpen)
-    const [projects, setProjects] = React.useState<SearchIndexItem[]>(initialProjects)
+    const [projects, setProjects] = React.useState<SearchIndexItem[]>(preloaded ?? [])
     const [isLoading, setIsLoading] = React.useState(!hasInitialData)
     const router = useRouter()
     const { setTheme } = useTheme()
@@ -49,13 +51,11 @@ export function CommandMenu({
     React.useEffect(() => {
         if (hasInitialData) return
         let cancelled = false
-        fetch("/search-index.json")
-            .then((res) => (res.ok ? res.json() : null))
-            .then((data: { projects?: SearchIndexItem[] } | null) => {
-                if (cancelled || !data) return
-                if (Array.isArray(data.projects)) setProjects(data.projects)
+        loadSearchIndex()
+            .then((list) => {
+                if (cancelled) return
+                if (list.length > 0) setProjects(list)
             })
-            .catch(() => {})
             .finally(() => {
                 if (!cancelled) setIsLoading(false)
             })

@@ -17,7 +17,17 @@ const DEFAULT_SUMMARY: GitHubWeeklySummary = {
 
 export function ActivityGraph({ summary = DEFAULT_SUMMARY }: { summary?: GitHubWeeklySummary }) {
     const { data: weeklyData, total: totalContributions } = summary
-    const maxContributions = Math.max(...weeklyData.map((d) => d.contributions), 1)
+    let maxContributions = 1
+    const quarterLabels: string[] = []
+    for (let i = 0; i < weeklyData.length; i++) {
+        const item = weeklyData[i]!
+        if (item.contributions > maxContributions) {
+            maxContributions = item.contributions
+        }
+        if (i % 3 === 0) {
+            quarterLabels.push(item.week)
+        }
+    }
 
     return (
         <MatrixWrapper className="relative h-fit w-full rounded-2xl border border-border/50 bg-card/80 p-5">
@@ -103,9 +113,9 @@ export function ActivityGraph({ summary = DEFAULT_SUMMARY }: { summary?: GitHubW
 
             {/* Week Labels */}
             <div className="flex gap-2 mt-2" aria-hidden="true">
-                {weeklyData.filter((_, i) => i % 3 === 0).map((data, idx) => (
+                {quarterLabels.map((week, idx) => (
                     <div key={idx} className="flex-1 text-xs text-muted-foreground text-center">
-                        {data.week}
+                        {week}
                     </div>
                 ))}
             </div>

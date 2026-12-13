@@ -55,20 +55,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
     },
 ];
 
-// Helper to get simple URL map if needed
-export const SOCIAL_URLS = SOCIAL_LINKS.reduce((acc, item) => {
-    const key = item.platform.toUpperCase().replace(/\s|\(.*\)/g, ""); // EMAIL, LINKEDIN, etc.
-    acc[key] = item.link;
-    return acc;
-}, {} as Record<string, string>);
-
-export const PROFILE = (basePath: string = "") => ({
-    name: SHARED_TEXT.NAME,
-    role: SHARED_TEXT.ROLE,
-    intro: SHARED_TEXT.BIO,
-    avatar: `${basePath}${BASE_URLS.PROFILE_IMAGE}`,
-});
-
 export const HERO_DATA = {
     name: SHARED_TEXT.NAME,
     title: SHARED_TEXT.ROLE,
@@ -125,13 +111,6 @@ export const SOCIAL_PROOF_DATA = {
         },
     ],
 };
-
-// Trusted By Companies - Psychology: Logo bar creates instant authority (Halo Effect)
-export const TRUSTED_BY_DATA = [
-    { name: "Infosys", logo: "/image/logo/infosys-logo.png" },
-    { name: "Memob Plus", logo: "/image/logo/memobtechnology_logo.jpg" },
-    { name: "Bharathidasan University", logo: "/image/logo/bharathidasan_university_logo.jpg" },
-];
 
 export const CONTACT_DATA = {
     title: "Get In Touch",
@@ -293,37 +272,6 @@ export const EXPERIENCE_DATA = {
         "JavaScript",
         "Next.js",
     ],
-};
-
-export const TECH_ICONS = {
-    NextJS: "logos:nextjs-icon",
-    React: "logos:react",
-    Tailwind: "logos:tailwindcss-icon",
-    TypeScript: "logos:typescript-icon",
-    ShadcnUI: "simple-icons:shadcnui",
-    FramerMotion: "logos:framer",
-};
-
-export const HOME_DATA = {
-    hero: {
-        description: "I architect high-throughput backend ecosystems that companies rely on to scale without friction. I don't just write code, I eliminate systemic bottlenecks.",
-    },
-    theme: {
-        title: "Theme System",
-        description: "Try the Emerald, Abyss, or Paper modes.",
-    },
-    connect: {
-        title: "Connect",
-        description: "Find me on the internet.",
-    },
-    projects: {
-        title: "Projects",
-        description: "Check out my latest work and experiments.",
-    },
-    techStack: {
-        title: "Tech Stack",
-        description: "The tools I use to build.",
-    },
 };
 
 export const PAGES_DATA = {
