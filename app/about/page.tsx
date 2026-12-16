@@ -16,6 +16,7 @@ import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
 import { GitHubStats } from "@/components/github-stats"
 import { SafeHighlight } from "@/lib/safe-highlight"
 import { getGitHubStats } from "@/lib/github"
+import { GITHUB_USERNAME } from "@/config/site"
 import { JsonLd } from "@/components/json-ld"
 import { createPageMetadata, createPersonJsonLd, SITE_URL } from "@/lib/seo"
 
@@ -26,7 +27,7 @@ export const metadata: Metadata = createPageMetadata({
 })
 
 export default async function AboutPage() {
-    const githubStats = await getGitHubStats("azhag-aie")
+    const githubStats = await getGitHubStats(GITHUB_USERNAME)
 
     const jsonLd = createPersonJsonLd(`${SITE_URL}/about`)
 
@@ -129,7 +130,7 @@ export default async function AboutPage() {
                     <BrandIcon icon="lucide:git-branch" className="w-6 h-6 text-primary" />
                     <h2 className="text-2xl font-bold tracking-tight">Open Source Activity</h2>
                 </div>
-                <GitHubStats username="azhag-aie" initialData={githubStats} />
+                <GitHubStats username={GITHUB_USERNAME} initialData={githubStats} />
             </section>
 
             <Separator />

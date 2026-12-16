@@ -8,10 +8,11 @@ import { TestimonialsSection } from "@/components/testimonials-section"
 import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
 import { STATS_DATA } from "@/lib/data"
 import { getGitHubWeeklySummary } from "@/lib/github"
+import { GITHUB_USERNAME } from "@/config/site"
 
 export default async function Home() {
   // Pre-aggregate GitHub activity at build time (12 buckets instead of 100 raw events)
-  const githubActivity = await getGitHubWeeklySummary("azhag-aie")
+  const githubActivity = await getGitHubWeeklySummary(GITHUB_USERNAME)
 
   // Enhanced Stats with Power Metrics - Psychology: Specific numbers = credibility
   const powerStats = {

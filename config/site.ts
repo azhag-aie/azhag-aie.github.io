@@ -1,3 +1,5 @@
+export const GITHUB_USERNAME = "azhag-aie";
+
 export const siteConfig = {
     name: "Azhagu.swe",
     description: "Full-Stack Software Engineer & AI Engineer Portfolio.",
@@ -70,7 +72,7 @@ export const siteConfig = {
 
             {
                 title: "GitHub",
-                href: "https://github.com/azhag-aie",
+                href: `https://github.com/${GITHUB_USERNAME}`,
                 icon: "mdi:github",
                 external: true,
             },
@@ -90,6 +92,6 @@ export const siteConfig = {
     },
     links: {
         twitter: "https://twitter.com/azhagu_swe",
-        github: "https://github.com/azhag-aie",
+        github: `https://github.com/${GITHUB_USERNAME}`,
     },
 }

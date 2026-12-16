@@ -1,6 +1,7 @@
 import { Activity } from "lucide-react"
 import { BrandIcon } from "@/components/icons"
 import type { GitHubStats as GitHubStatsType } from "@/lib/github-cache"
+import { GITHUB_USERNAME } from "@/config/site"
 
 // Deterministic contribution pattern (avoids SSR/CSR Math.random hydration mismatch)
 function getCellIntensity(weekIdx: number, dayIdx: number): string {
@@ -14,7 +15,7 @@ function getCellIntensity(weekIdx: number, dayIdx: number): string {
 
 // GitHub Stats Server Component — zero hydration JS or localStorage serialization
 export function GitHubStats({
-    username = "azhag-aie",
+    username = GITHUB_USERNAME,
     initialData = null,
 }: {
     username?: string

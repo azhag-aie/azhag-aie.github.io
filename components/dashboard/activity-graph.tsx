@@ -4,8 +4,7 @@ import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
 import { EliteText } from "@/components/ui/elite-text"
 import { BrandIcon } from "@/components/icons"
 import type { GitHubWeeklySummary } from "@/lib/github"
-
-const GITHUB_USERNAME = "azhag-aie"
+import { GITHUB_USERNAME } from "@/config/site"
 
 const DEFAULT_SUMMARY: GitHubWeeklySummary = {
     data: [6, 9, 4, 12, 8, 14, 7, 11, 5, 13, 9, 10].map((contributions, idx) => ({

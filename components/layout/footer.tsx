@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { FileText, Heart, MapPin, MessageSquare } from "lucide-react"
 import { BrandIcon } from "@/components/icons"
-import { siteConfig } from "@/config/site"
+import { GITHUB_USERNAME, siteConfig } from "@/config/site"
 import { HERO_DATA, SOCIAL_LINKS } from "@/lib/data"
 
 
@@ -115,7 +115,7 @@ export function Footer() {
                         </span>
                         <span className="hidden md:inline text-border">|</span>
                         <span className="font-semibold text-primary/80 hover:text-primary transition-colors">
-                            Owned by azhag-aie
+                            Owned by {GITHUB_USERNAME}
                         </span>
                     </div>
                 </div>
