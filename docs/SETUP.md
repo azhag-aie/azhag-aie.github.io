@@ -29,8 +29,8 @@ git --version     # Expected: 2.x.x
 ### 2.1 Clone Repository
 
 ```bash
-git clone https://github.com/azhagu-swe/azhagu-swe.github.io.git
-cd azhagu-swe.github.io
+git clone https://github.com/azhag-aie/azhag-aie.github.io.git
+cd azhag-aie.github.io
 ```
 
 ### 2.2 Install Dependencies
@@ -80,7 +80,7 @@ NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 
 | Variable | Required | Default | Description |
 | :--- | :---: | :---: | :--- |
-| `NEXT_PUBLIC_GISCUS_REPO` | No | `""` | GitHub repository for Giscus comments (e.g., `azhagu-swe/azhagu-swe.github.io`). |
+| `NEXT_PUBLIC_GISCUS_REPO` | No | `""` | GitHub repository for Giscus comments (e.g., `azhag-aie/azhag-aie.github.io`). |
 | `NEXT_PUBLIC_GISCUS_REPO_ID` | No | `""` | Giscus repository ID (obtain from [giscus.app](https://giscus.app)). |
 | `NEXT_PUBLIC_GISCUS_CATEGORY_ID` | No | `""` | Giscus discussion category ID for comments. |
 | `NEXT_PUBLIC_GISCUS_MAPPING` | No | `"pathname"` | How Giscus maps discussions to pages (`pathname`, `url`, `title`, `og:title`). |
@@ -115,7 +115,7 @@ npm run dev
 ### 4.2 Project Structure
 
 ```
-azhagu-swe.github.io/
+azhag-aie.github.io/
 ├── app/                    # Next.js App Router
 │   ├── blog/               # Blog listing & post pages
 │   ├── guestbook/          # Guestbook page

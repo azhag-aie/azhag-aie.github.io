@@ -14,7 +14,7 @@ function getCellIntensity(weekIdx: number, dayIdx: number): string {
 
 // GitHub Stats Server Component — zero hydration JS or localStorage serialization
 export function GitHubStats({
-    username = "azhagu-swe",
+    username = "azhag-aie",
     initialData = null,
 }: {
     username?: string

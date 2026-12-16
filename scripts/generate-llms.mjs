@@ -8,7 +8,7 @@ import ts from 'typescript';
 
 const requireFromRoot = createRequire(import.meta.url);
 const ROOT = process.cwd();
-const SITE_URL = 'https://azhagu-swe.github.io';
+const SITE_URL = 'https://azhag-aie.github.io';
 
 /**
  * Loads exported constants from lib/data.ts without duplicating copy.

@@ -3,9 +3,9 @@
   "basics": {
     "name": "Alagappan P",
     "label": "Associate Consultant (Java Full Stack Developer) @ Infosys",
-    "image": "https://azhagu-swe.github.io/image/profile.webp",
+    "image": "https://azhag-aie.github.io/image/profile.webp",
     "email": "azhagu.swe@gmail.com",
-    "url": "https://azhagu-swe.github.io",
+    "url": "https://azhag-aie.github.io",
     "summary": "Java Full Stack Developer with 3.5+ years of experience architecting high-throughput backend ecosystems. Slashed API latency by 40% via strategic Redis caching and engineered geohash proximity engines powering 1M+ active devices.",
     "location": {
       "city": "Chennai",
@@ -20,8 +20,8 @@
       },
       {
         "network": "GitHub",
-        "username": "azhagu-swe",
-        "url": "https://github.com/azhagu-swe"
+        "username": "azhag-aie",
+        "url": "https://github.com/azhag-aie"
       },
       {
         "network": "X (Twitter)",
@@ -165,7 +165,7 @@
       "name": "Geohash Proximity Engine",
       "description": "High-performance Java utility powering 1M+ device lookups, achieving 20% faster geohash generation and 75% lower per-request memory usage than the original Python implementation.",
       "startDate": "2024-05-20",
-      "url": "https://azhagu-swe.github.io/projects/geohash-engine",
+      "url": "https://azhag-aie.github.io/projects/geohash-engine",
       "keywords": ["Java", "Spring Boot", "Maven", "Geohash Algorithm", "Performance Engineering"],
       "highlights": [
         "20% faster geohash generation (125ms to 100ms)",
@@ -177,7 +177,7 @@
       "name": "FarmConnect: E-Commerce Platform",
       "description": "Role-based e-commerce platform built with Spring Security JWT RBAC and React + TypeScript, enabling farmers to bypass intermediaries and increase profit margins by 25%.",
       "startDate": "2024-11-15",
-      "url": "https://azhagu-swe.github.io/projects/farm-connect",
+      "url": "https://azhag-aie.github.io/projects/farm-connect",
       "keywords": ["Java", "Spring Boot", "Spring Security", "PostgreSQL", "React", "TypeScript", "Docker"],
       "highlights": [
         "+25% farmer profit margin improvement",
@@ -189,7 +189,7 @@
       "name": "Personal Portfolio & Blog",
       "description": "Statically exported Next.js 16 portfolio PWA with 95+ Lighthouse scores, Velite MDX content engine, 4-theme design system, and AI search/GEO feeds.",
       "startDate": "2024-12-01",
-      "url": "https://azhagu-swe.github.io/projects/personal-portfolio",
+      "url": "https://azhag-aie.github.io/projects/personal-portfolio",
       "keywords": ["Next.js", "React.js", "Tailwind CSS", "TypeScript", "Framer Motion", "MDX"],
       "highlights": [
         "Zero-runtime static export to GitHub Pages",
@@ -198,7 +198,7 @@
     }
   ],
   "meta": {
-    "canonical": "https://azhagu-swe.github.io/resume.json",
+    "canonical": "https://azhag-aie.github.io/resume.json",
     "version": "v1.0.0",
     "lastModified": "2026-12-04"
   }

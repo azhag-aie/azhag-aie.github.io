@@ -115,7 +115,7 @@ export function Footer() {
                         </span>
                         <span className="hidden md:inline text-border">|</span>
                         <span className="font-semibold text-primary/80 hover:text-primary transition-colors">
-                            Owned by azhagu-swe
+                            Owned by azhag-aie
                         </span>
                     </div>
                 </div>

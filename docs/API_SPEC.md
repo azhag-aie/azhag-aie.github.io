@@ -316,8 +316,8 @@ export type BlogFrontmatter = z.infer<typeof blogSchema>;
   "action": "opened",
   "ref": "refs/heads/main",
   "repository": {
-    "full_name": "azhagu-swe/azhagu-swe.github.io",
-    "html_url": "https://github.com/azhagu-swe/azhagu-swe.github.io"
+    "full_name": "azhag-aie/azhag-aie.github.io",
+    "html_url": "https://github.com/azhag-aie/azhag-aie.github.io"
   },
   "sender": {
     "login": "alagu-swe",

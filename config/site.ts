@@ -70,7 +70,7 @@ export const siteConfig = {
 
             {
                 title: "GitHub",
-                href: "https://github.com/azhagu-swe",
+                href: "https://github.com/azhag-aie",
                 icon: "mdi:github",
                 external: true,
             },
@@ -90,6 +90,6 @@ export const siteConfig = {
     },
     links: {
         twitter: "https://twitter.com/azhagu_swe",
-        github: "https://github.com/azhagu-swe",
+        github: "https://github.com/azhag-aie",
     },
 }

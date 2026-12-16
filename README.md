@@ -9,9 +9,9 @@
 
 ## Project Overview
 
-This repository powers the portfolio, engineering case studies, technical blog, and interactive/LaTeX resume of **Alagappan P** (`azhagu-swe`), statically exported (`output: 'export'`) for zero-runtime hosting on GitHub Pages.
+This repository powers the portfolio, engineering case studies, technical blog, and interactive/LaTeX resume of **Alagappan P** (`azhag-aie`), statically exported (`output: 'export'`) for zero-runtime hosting on GitHub Pages.
 
-**Live Site:** [https://azhagu-swe.github.io](https://azhagu-swe.github.io)
+**Live Site:** [https://azhag-aie.github.io](https://azhag-aie.github.io)
 
 ### Key Features
 - **Static Export & PWA:** Zero-runtime HTML export with a self-contained Service Worker (`public/sw.js`) and build-stamped cache versioning (`scripts/stamp-sw.mjs`).
@@ -65,8 +65,8 @@ This repository powers the portfolio, engineering case studies, technical blog, 
 ### Local Development
 
 ```bash
-git clone https://github.com/azhagu-swe/azhagu-swe.github.io.git
-cd azhagu-swe.github.io
+git clone https://github.com/azhag-aie/azhag-aie.github.io.git
+cd azhag-aie.github.io
 npm install
 npm run dev
 ```

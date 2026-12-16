@@ -2,27 +2,27 @@
 
 > I architect high-throughput backend ecosystems that companies rely on to scale without friction. From slashing API latency by 40% via strategic caching to engineering geohash engines powering 1M+ active devices—I don't just write code, I eliminate systemic bottlenecks.
 
-- Canonical URL: https://azhagu-swe.github.io
-- Full Context: https://azhagu-swe.github.io/llms-full.txt
-- Interactive Resume: https://azhagu-swe.github.io/resume
-- JSON Resume: https://azhagu-swe.github.io/resume.json
+- Canonical URL: https://azhag-aie.github.io
+- Full Context: https://azhag-aie.github.io/llms-full.txt
+- Interactive Resume: https://azhag-aie.github.io/resume
+- JSON Resume: https://azhag-aie.github.io/resume.json
 - Availability: Available (2027)
 - Location: Chennai, Tamil Nadu, India
-- RSS Feed: https://azhagu-swe.github.io/rss.xml
-- Sitemap: https://azhagu-swe.github.io/sitemap.xml
+- RSS Feed: https://azhag-aie.github.io/rss.xml
+- Sitemap: https://azhag-aie.github.io/sitemap.xml
 
 ## Core Pages
-- [Home](https://azhagu-swe.github.io/): Overview, performance metrics, recent work, and GitHub activity.
-- [About](https://azhagu-swe.github.io/about): Experience timeline, technical skills, open-source stats, certifications.
-- [Projects](https://azhagu-swe.github.io/projects): Engineering case studies and architecture deep-dives.
-- [Resume](https://azhagu-swe.github.io/resume): Interactive, print-ready and Markdown-copyable technical resume.
-- [Guestbook](https://azhagu-swe.github.io/guestbook): Community notes and feedback powered by GitHub Discussions.
-- [Contact](https://azhagu-swe.github.io/contact): Full-Stack and AI Engineer role inquiries.
+- [Home](https://azhag-aie.github.io/): Overview, performance metrics, recent work, and GitHub activity.
+- [About](https://azhag-aie.github.io/about): Experience timeline, technical skills, open-source stats, certifications.
+- [Projects](https://azhag-aie.github.io/projects): Engineering case studies and architecture deep-dives.
+- [Resume](https://azhag-aie.github.io/resume): Interactive, print-ready and Markdown-copyable technical resume.
+- [Guestbook](https://azhag-aie.github.io/guestbook): Community notes and feedback powered by GitHub Discussions.
+- [Contact](https://azhag-aie.github.io/contact): Full-Stack and AI Engineer role inquiries.
 
 ## Engineering Case Studies (Projects)
-- [Personal Portfolio & Blog](https://azhagu-swe.github.io/projects/personal-portfolio): A high-performance Next.js portfolio with 95+ Lighthouse score, MDX-powered blog, and custom 'Cyber Professional' design system. [Next.js, React.js, Tailwind CSS, TypeScript, Framer Motion, MDX]
-- [FarmConnect: E-Commerce Platform](https://azhagu-swe.github.io/projects/farm-connect): Architected a role-based e-commerce platform from scratch, enabling farmers to bypass intermediaries and increase profit margins by 25%. [Java, Spring Boot, Spring Security, PostgreSQL, React, TypeScript, Docker]
-- [Geohash Proximity Engine](https://azhagu-swe.github.io/projects/geohash-engine): Engineered a high-performance Java utility that powers 1M+ device lookups, achieving 20% faster geohash generation than the original Python implementation. [Java, Spring Boot, Maven, Geohash Algorithm, Performance Engineering]
+- [Personal Portfolio & Blog](https://azhag-aie.github.io/projects/personal-portfolio): A high-performance Next.js portfolio with 95+ Lighthouse score, MDX-powered blog, and custom 'Cyber Professional' design system. [Next.js, React.js, Tailwind CSS, TypeScript, Framer Motion, MDX]
+- [FarmConnect: E-Commerce Platform](https://azhag-aie.github.io/projects/farm-connect): Architected a role-based e-commerce platform from scratch, enabling farmers to bypass intermediaries and increase profit margins by 25%. [Java, Spring Boot, Spring Security, PostgreSQL, React, TypeScript, Docker]
+- [Geohash Proximity Engine](https://azhag-aie.github.io/projects/geohash-engine): Engineered a high-performance Java utility that powers 1M+ device lookups, achieving 20% faster geohash generation than the original Python implementation. [Java, Spring Boot, Maven, Geohash Algorithm, Performance Engineering]
 
 ## Experience
 ### Associate Consultant (Java Full Stack Developer) @ Infosys (Nov 2025 – Present | Chennai, Tamil Nadu, India)
@@ -62,7 +62,7 @@
 ## Profiles & Contact
 - Email: mailto:azhagu.swe@gmail.com
 - LinkedIn: https://www.linkedin.com/in/azhagu-swe/
-- GitHub: https://github.com/azhagu-swe
+- GitHub: https://github.com/azhag-aie
 - X (Twitter): https://twitter.com/azhagu_swe
 - Instagram: https://instagram.com/azhagu.swe
 - YouTube: https://www.youtube.com/channel/UCuA9qjEfLAk6hmiNPYvZEvQ
@@ -72,9 +72,9 @@
 # Full Content Archive
 
 ## Project: Personal Portfolio & Blog
-Source: https://azhagu-swe.github.io/projects/personal-portfolio
-Repository: https://github.com/azhagu-swe/azhagu-swe.github.io
-Demo: https://azhagu-swe.github.io
+Source: https://azhag-aie.github.io/projects/personal-portfolio
+Repository: https://github.com/azhag-aie/azhag-aie.github.io
+Demo: https://azhag-aie.github.io
 
 ## The Stakes
 
@@ -189,8 +189,8 @@ Custom Tailwind configuration with semantic tokens:
 > 💡 **Key Insight:** The best portfolio isn't the flashiest—it's the one that loads fast, reads well, and makes hiring managers think "this person knows what they're doing."
 
 ## Project: FarmConnect: E-Commerce Platform
-Source: https://azhagu-swe.github.io/projects/farm-connect
-Repository: https://github.com/azhagu-swe/farm-connect
+Source: https://azhag-aie.github.io/projects/farm-connect
+Repository: https://github.com/azhag-aie/farm-connect
 Demo: https://farm-ui-pi.vercel.app/
 
 ## The Stakes
@@ -318,9 +318,9 @@ const DashboardRouter: FC = () => {
 > 💡 **Key Insight:** The hardest part wasn't the code—it was understanding three completely different mental models (farmer, buyer, admin) and creating UX that felt native to each.
 
 ## Project: Geohash Proximity Engine
-Source: https://azhagu-swe.github.io/projects/geohash-engine
-Repository: https://github.com/azhagu-swe/proximityhash-javas
-Demo: https://github.com/azhagu-swe/proximityhash-javas
+Source: https://azhag-aie.github.io/projects/geohash-engine
+Repository: https://github.com/azhag-aie/proximityhash-javas
+Demo: https://github.com/azhag-aie/proximityhash-javas
 
 ## The Stakes
 

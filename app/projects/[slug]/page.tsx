@@ -69,7 +69,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         description: frontmatter.description,
         datePublished: frontmatter.date,
         url: `${SITE_URL}/projects/${slug}`,
-        codeRepository: frontmatter.repoUrl || "https://github.com/azhagu-swe",
+        codeRepository: frontmatter.repoUrl || "https://github.com/azhag-aie",
         ...(languages.length > 0 ? { programmingLanguage: languages } : {}),
         keywords: frontmatter.tags?.join(", "),
         image: resolveAbsoluteImageUrl(frontmatter.image),

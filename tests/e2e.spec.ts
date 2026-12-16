@@ -12,7 +12,7 @@ test.describe('Portfolio E2E Tests', () => {
         await expect(page.getByRole('heading', { name: 'Activity' })).toBeVisible();
 
         const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-        expect(canonical).toBe('https://azhagu-swe.github.io');
+        expect(canonical).toBe('https://azhag-aie.github.io');
 
         const jsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
         expect(jsonLd).toContain('"Person"');

@@ -27,7 +27,7 @@ export function Guestbook() {
             : "light"
         : "light"
 
-    const REPO = (process.env.NEXT_PUBLIC_GISCUS_REPO || "azhagu-swe/azhagu-swe.github.io") as `${string}/${string}`
+    const REPO = (process.env.NEXT_PUBLIC_GISCUS_REPO || "azhag-aie/azhag-aie.github.io") as `${string}/${string}`
     const REPO_ID = process.env.NEXT_PUBLIC_GISCUS_REPO_ID || "R_kgDOQsBa0A"
     const CATEGORY = "General"
     const CATEGORY_ID = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID || "DIC_kwDOQsBa0M4C2WpV"

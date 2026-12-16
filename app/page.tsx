@@ -11,7 +11,7 @@ import { getGitHubWeeklySummary } from "@/lib/github"
 
 export default async function Home() {
   // Pre-aggregate GitHub activity at build time (12 buckets instead of 100 raw events)
-  const githubActivity = await getGitHubWeeklySummary("azhagu-swe")
+  const githubActivity = await getGitHubWeeklySummary("azhag-aie")
 
   // Enhanced Stats with Power Metrics - Psychology: Specific numbers = credibility
   const powerStats = {

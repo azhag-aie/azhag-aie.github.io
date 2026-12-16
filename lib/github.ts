@@ -34,7 +34,7 @@ function getHeaders(): HeadersInit {
             Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
         }),
         Accept: "application/vnd.github.v3+json",
-        "User-Agent": "azhagu-swe-portfolio-build",
+        "User-Agent": "azhag-aie-portfolio-build",
     };
 }
 

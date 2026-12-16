@@ -1,6 +1,6 @@
 # AGENTS.md — AI Engineering Factory Rules
 
-Static-exported (`output: 'export'`) Next.js 16 + React 19 + Tailwind CSS v4 + Velite portfolio for **Alagappan P** (`azhagu-swe`), deployed to GitHub Pages (Node `>=20.9.0`, pinned to `20`).
+Static-exported (`output: 'export'`) Next.js 16 + React 19 + Tailwind CSS v4 + Velite portfolio for **Alagappan P** (`azhag-aie`), deployed to GitHub Pages (Node `>=20.9.0`, pinned to `20`).
 
 ## 1. Commands
 - `npm run dev` — Concurrent `velite --watch` + `next dev`

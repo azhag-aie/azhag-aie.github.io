@@ -1,7 +1,7 @@
 import { SocialLink, SkillCategory, Certification, Achievement } from "./types";
 
 export const BASE_URLS = {
-    PORTFOLIO: "https://azhagu-swe.github.io",
+    PORTFOLIO: "https://azhag-aie.github.io",
     PROFILE_IMAGE: "/image/profile.webp",
     RESUME: "/resume",
 };
@@ -32,8 +32,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
     {
         platform: "GitHub",
         icon: "mdi:github",
-        link: "https://github.com/azhagu-swe",
-        username: "@azhagu-swe",
+        link: "https://github.com/azhag-aie",
+        username: "@azhag-aie",
     },
     {
         platform: "X (Twitter)",

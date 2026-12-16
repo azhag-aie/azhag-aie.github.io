@@ -26,7 +26,7 @@ export const metadata: Metadata = createPageMetadata({
 })
 
 export default async function AboutPage() {
-    const githubStats = await getGitHubStats("azhagu-swe")
+    const githubStats = await getGitHubStats("azhag-aie")
 
     const jsonLd = createPersonJsonLd(`${SITE_URL}/about`)
 
@@ -129,7 +129,7 @@ export default async function AboutPage() {
                     <BrandIcon icon="lucide:git-branch" className="w-6 h-6 text-primary" />
                     <h2 className="text-2xl font-bold tracking-tight">Open Source Activity</h2>
                 </div>
-                <GitHubStats username="azhagu-swe" initialData={githubStats} />
+                <GitHubStats username="azhag-aie" initialData={githubStats} />
             </section>
 
             <Separator />

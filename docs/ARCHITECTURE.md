@@ -18,7 +18,7 @@ graph LR
         Admin((Admin / Author))
     end
 
-    subgraph "Portfolio System [azhagu-swe.github.io]"
+    subgraph "Portfolio System [azhag-aie.github.io]"
         System[Portfolio PWA<br/>Next.js 16 Application]
     end
 

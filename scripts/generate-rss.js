@@ -4,7 +4,7 @@ const fsp = require('fs/promises');
 const path = require('path');
 const matter = require('gray-matter');
 
-const SITE_URL = 'https://azhagu-swe.github.io';
+const SITE_URL = 'https://azhag-aie.github.io';
 
 const getAllProjects = async () => {
     const projectsDir = path.join(process.cwd(), 'content/projects');

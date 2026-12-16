@@ -1,6 +1,6 @@
 # Feature Inventory & Documentation
 
-Comprehensive guide to every user-facing, developer, build, PWA, and AI-readiness feature in `azhagu-swe.github.io`.
+Comprehensive guide to every user-facing, developer, build, PWA, and AI-readiness feature in `azhag-aie.github.io`.
 
 ---
 

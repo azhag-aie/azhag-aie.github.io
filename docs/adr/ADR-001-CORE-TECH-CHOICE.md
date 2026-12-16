@@ -206,7 +206,7 @@ export default nextConfig;
 
 ### 7.2 Production Status
 
-- **URL:** [https://azhagu-swe.github.io](https://azhagu-swe.github.io)
+- **URL:** [https://azhag-aie.github.io](https://azhag-aie.github.io)
 - **Deployment:** Automated via GitHub Actions on every push to `main`.
 - **Uptime:** 100% (GitHub Pages SLA).
 

@@ -1,4 +1,4 @@
-# System Architecture & Design Specification (azhagu-swe.github.io)
+# System Architecture & Design Specification (azhag-aie.github.io)
 
 **Version:** 1.0.0  
 **Author:** Principal Architect Team (AI)  
@@ -144,7 +144,7 @@ The project utilizes **GitHub Actions** for continuous integration and delivery.
 
 ### 3.2 Hosting Strategy
 -   **Platform:** GitHub Pages.
--   **Domain:** `azhagu-swe.github.io` (User Site).
+-   **Domain:** `azhag-aie.github.io` (User Site).
 -   **SSL/TLS:** Managed automatically by GitHub (Let's Encrypt).
 -   **Asset Compression:** Brotli/Gzip enforced by CDN.
 

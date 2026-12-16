@@ -237,7 +237,7 @@ export function getRelatedPosts(currentPost: Post, allPosts: Post[], limit = 3):
 
 | Property | Value |
 | :--- | :--- |
-| **Repository** | `azhagu-swe/azhagu-swe.github.io` |
+| **Repository** | `azhag-aie/azhag-aie.github.io` |
 | **Category** | `Comments` (ID: `DIC_kwDO...`) |
 | **Theme Sync** | Mirrors next-themes context via postMessage |
 | **Lazy Loading** | Component loaded only when visible (Intersection Observer) |

@@ -1,6 +1,6 @@
 # Agent & Developer Skills (Repeatable Workflows)
 
-Concise checklists for common tasks in `azhagu-swe.github.io`.
+Concise checklists for common tasks in `azhag-aie.github.io`.
 
 ---
 
@@ -35,7 +35,7 @@ Concise checklists for common tasks in `azhagu-swe.github.io`.
    date: "YYYY-MM-DD"
    image: "/image/project-cover.webp"
    demo: "https://example.com"
-   repo: "https://github.com/azhagu-swe/repo"
+   repo: "https://github.com/azhag-aie/repo"
    tags: ["Java", "Spring Boot", "Redis"]
    ---
    ```

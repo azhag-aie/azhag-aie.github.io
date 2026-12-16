@@ -162,7 +162,7 @@ export function CommandMenu({
                 <CommandSeparator />
 
                 <CommandGroup heading="Social">
-                    <CommandItem onSelect={() => runCommand(() => window.open("https://github.com/azhagu-swe", "_blank", "noopener,noreferrer"))}>
+                    <CommandItem onSelect={() => runCommand(() => window.open("https://github.com/azhag-aie", "_blank", "noopener,noreferrer"))}>
                         <Github className="mr-2 h-4 w-4" aria-hidden="true" />
                         <span>GitHub</span>
                         <ExternalLink className="ml-auto h-3.5 w-3.5 opacity-60" aria-hidden="true" />
